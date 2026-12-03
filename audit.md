@@ -33,3 +33,18 @@ Los párrafos y listas dentro de main tenían un interlineado de 1.1, demasiado 
 
 ## Verificación pendiente
 Abrir index.html en el navegador y comprobar con DevTools los tamaños, márgenes, interlineado y contraste. Los valores anteriores son cálculos y análisis del código, no mediciones realizadas en el navegador.
+
+## Lo que encontró opencode
+
+No se pudo ejecutar opencode en modo Plan en este entorno. La revisión que sigue se realizó con ChatGPT, sin modificar los estilos. Se indican las líneas de css/generated.css y la comprobación estática de cada hallazgo; falta contrastarlas con la salida real de opencode y DevTools.
+
+| Principio | Hallazgo y línea | ¿Tenía razón? Comprobación |
+| --- | --- | --- |
+| 1. Jerarquía | Línea 21: h2 de 1.5rem. | No sería una falla: equivale a 24px con raíz de 16px; el h1 del CSS base mide entre 30.4 y 44.8px. La jerarquía se conserva. |
+| 2. Tipografía | Línea 30: line-height de 1.6. | Cumple: está dentro del rango de 1.4 a 1.6. El CSS generado no añade familias tipográficas; Inter es la fuente preferida y las demás son alternativas. |
+| 3. Espacio | Líneas 8, 13, 16, 26, 27 y 34: márgenes y rellenos de 0, 8, 16 y 24px. | Cumplen la escala de 8px en el archivo generado. Los 4px de las líneas 9 y 37 son borde y radio, no margen ni relleno. La regla .card > h2 sí coincide con el HTML. |
+| 4. Color | Líneas 12 y 17: texto #59554F sobre fondo #EAE6DC. | Cumple: el contraste calculado es 5.94:1, superior a 4.5:1. La clase .top-bar no existe en este CV, por lo que el contraste se verificó por cálculo de los colores y no sobre un elemento visible. |
+
+**Hallazgo adicional:** las clases .row, .top-bar y .primary-btn no aparecen en el HTML actual. No constituyen por sí mismas una falla de los cuatro principios, pero sus reglas no tienen efecto visual en ese HTML.
+
+**Conclusión:** no se detectaron nuevas infracciones en las declaraciones revisadas de generated.css. No se modificó ningún archivo CSS en este commit. La revisión real de opencode en Plan y las mediciones con DevTools siguen pendientes.
