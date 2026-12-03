@@ -14,19 +14,20 @@ header {
 }
 .top-bar p {
   margin: 0;
-  color: #A8A29A;
+  color: #59554F;
   font-size: 0.875rem;
 }
 main h2 {
-  font-size: 2.25rem;
+  font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
-.row > h2 {
+.row > h2,
+.card > h2 {
   margin-top: 0;
-  margin-bottom: 64px;
+  margin-bottom: 16px;
 }
 main p, main li {
-  line-height: 1.1;
+  line-height: 1.6;
 }
 section {
   border-radius: 8px;
