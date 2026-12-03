@@ -16,10 +16,20 @@ El texto #A8A29A sobre #EAE6DC tiene un contraste calculado de 2.03:1, inferior 
 **Principio:** legibilidad.
 Los párrafos y listas dentro de main tenían un interlineado de 1.1, demasiado compacto para leer cómodamente. Se cambió a 1.6, equivalente a 25.6 px para texto de 16 px.
 
-## Revisión de opencode
-Pendiente de ejecutar opencode y registrar aquí sus hallazgos reales. No se realizó una revisión con esa herramienta.
+## Revisión de opencode: hallazgos
 
-Revisión estática con ChatGPT: se confirmó que generated.css se enlaza una sola vez después de styles.css. Se detectó que los selectores .row, .top-bar y .primary-btn no existen en el HTML actual; las clases reales incluyen .card y .btn-primary. La corrección de espacio se adaptó a .card. No se modificó el contenido del CV.
+**Estado:** revisión de opencode pendiente. Los siguientes hallazgos corresponden a una revisión estática realizada con ChatGPT sobre los archivos actuales del repositorio, no a una salida de opencode.
+
+- Jerarquía: los h2 de 2.25rem competían con el h1; ahora tienen 1.5rem.
+- Espacio: el margen de 64px separaba los títulos de su contenido; ahora es de 16px y también se aplica a .card > h2.
+- Color: el contraste original de 2.03:1 era insuficiente; el color corregido alcanza 5.94:1 sobre el fondo indicado.
+- Tipografía: el interlineado de 1.1 dificultaba la lectura; se corrigió a 1.6.
+- Cascada: generated.css está enlazado una sola vez después de styles.css.
+- Selectores: .row, .top-bar y .primary-btn no están presentes en el HTML actual. Se adaptó el selector de espacio a .card; los otros dos no tienen efecto visual en este CV.
+
+**Conclusión de la revisión estática:** las cuatro correcciones están en generated.css y se conserva el contenido del CV.
+
+**Prompt para completar la revisión real en opencode:** Revisa index.html, css/styles.css y css/generated.css. Comprueba las cuatro correcciones de jerarquía, espacio, color y tipografía, así como el orden de las hojas de estilo. Registra tus hallazgos reales en esta sección de audit.md, indicando si queda algo pendiente. No cambies los demás archivos.
 
 ## Verificación pendiente
 Abrir index.html en el navegador y comprobar con DevTools los tamaños, márgenes, interlineado y contraste. Los valores anteriores son cálculos y análisis del código, no mediciones realizadas en el navegador.
